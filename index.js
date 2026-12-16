@@ -23,10 +23,42 @@ window.onload = function () {
     context = board.getContext("2d");
 
     loadImages();
+    loadMap();
 
     // board = new Board(rowCount, columnCount, tileSize);
     // board.draw(context);
 }
+
+const tileMap = [
+    "XXXXXXXXXXXXXXXXXXX",
+    "X........X........X",
+    "X.XXX.XXX.X.XXX.XXX",
+    "XOXXX.XXX.X.XXX.XXO",
+    "X.................X",
+    "X.XXX.X.XXXXX.X.XXX",
+    "X.....X...X...X....",
+    "XXXXX.XXX X XXX.XXX",
+    "    X.X       X.X   ",
+    "XXXXX.X XXXXX X.XXX",
+    "     .  XXXXX  .     ",
+    "XXXXX.X XXXXX X.XXX",
+    "    X.X       X.X   ",
+    "XXXXX.X XXXXX X.XXX",
+    "X........X........X",
+    "XOXXX.XXX.X.XXX.XXO",
+    "X...X.....P.....X..X",
+    "XXX.X.X.XXXXX.X.X.XX",
+    "X.....X...X...X....X",
+    "X.XXXXXXXX XXXXXXX.X",
+    "X.................X",
+    "XXXXXXXXXXXXXXXXXXX"
+];
+
+
+const walls = new Set();
+const foods = new Set();
+const ghosts = new Set();
+let pacman;
 
 function loadImages() {
     wallImage = new Image();
@@ -55,4 +87,58 @@ function loadImages() {
 
     pacmanRightImage = new Image();
     pacmanRightImage.src = "./pacmanRight.png";
+}
+
+function loadMap() {
+    walls.clear();
+    foods.clear();
+    ghosts.clear();
+
+    for (let r = 0; r < rowCount; r++) {
+        for (let c = 0; c < columnCount; c++) {
+            const row = tileMap[r];
+            const tileMapChar = row[c];
+
+            const x = c * tileSize;
+            const y = r * tileSize;
+
+            if (tileMapChar === "X") {
+                const wall = new Block(wallImage, x, y, tileSize, tileSize);
+                walls.add(wall);
+            } else if (tileMapChar === "p") {
+                const ghost = new Ghost(pinkGhostImage, x, y, tileSize, tileSize);
+                ghosts.add(ghost);
+            } else if (tileMapChar === "b") {
+                const ghost = new Ghost(blueGhostImage, x, y, tileSize, tileSize);
+                ghosts.add(ghost);
+            } else if (tileMapChar === "r") {
+                const ghost = new Ghost(redGhostImage, x, y, tileSize, tileSize);
+                ghosts.add(ghost);
+            } else if (tileMapChar === "o") {
+                const ghost = new Ghost(orangeGhostImage, x, y, tileSize, tileSize);
+                ghosts.add(ghost);
+            } else if (tileMapChar === "P") {
+                pacman = new Block(pacmanRightImage, x, y, tileSize, tileSize);
+            } else if (tileMapChar === " ") {   
+                const food = new Block(null, x +14, y + 14, 4, 4);
+                foods.add(food);    
+            }
+        }
+    }
+}
+
+
+class Block {
+    constructor(image, x, y, width, height) {
+        this.image = image;
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+
+        this.startX = x;
+        this.startY = y;
+    }
+
+    
 }
