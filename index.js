@@ -25,6 +25,8 @@ window.onload = function () {
     loadImages();
     loadMap();
 
+    update();
+
     // board = new Board(rowCount, columnCount, tileSize);
     // board.draw(context);
 }
@@ -125,6 +127,15 @@ function loadMap() {
             }
         }
     }
+}
+
+function update() {
+    draw();
+    setInterval(update, 50);
+}
+
+function draw() {
+    context.drawImage(pacman.image, pacman.x, pacman.y, pacman.width, pacman.height);
 }
 
 
