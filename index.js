@@ -33,27 +33,26 @@ window.onload = function () {
 
 const tileMap = [
     "XXXXXXXXXXXXXXXXXXX",
-    "X........X........X",
-    "X.XXX.XXX.X.XXX.XXX",
-    "XOXXX.XXX.X.XXX.XXO",
-    "X.................X",
-    "X.XXX.X.XXXXX.X.XXX",
-    "X.....X...X...X....",
-    "XXXXX.XXX X XXX.XXX",
-    "    X.X       X.X   ",
-    "XXXXX.X XXXXX X.XXX",
-    "     .  XXXXX  .     ",
-    "XXXXX.X XXXXX X.XXX",
-    "    X.X       X.X   ",
-    "XXXXX.X XXXXX X.XXX",
-    "X........X........X",
-    "XOXXX.XXX.X.XXX.XXO",
-    "X...X.....P.....X..X",
-    "XXX.X.X.XXXXX.X.X.XX",
-    "X.....X...X...X....X",
-    "X.XXXXXXXX XXXXXXX.X",
-    "X.................X",
-    "XXXXXXXXXXXXXXXXXXX"
+    "X        X        X",
+    "X XX XXX X XXX XX X",
+    "X                 X",
+    "X XX X XXXXX X XX X",
+    "X    X       X    X",
+    "XXXX XXXX XXXX XXXX",
+    "OOOX X       X XOOO",
+    "XXXX X XXrXX X XXXX",
+    "O       bpo       O",
+    "XXXX X XXXXX X XXXX",
+    "OOOX X       X XOOO",
+    "XXXX X XXXXX X XXXX",
+    "X        X        X",
+    "X XX XXX X XXX XX X",
+    "X  X     P     X  X",
+    "XX X X XXXXX X X XX",
+    "X    X   X   X    X",
+    "X XXXXXX X XXXXXX X",
+    "X                 X",
+    "XXXXXXXXXXXXXXXXXXX" 
 ];
 
 
@@ -108,16 +107,16 @@ function loadMap() {
                 const wall = new Block(wallImage, x, y, tileSize, tileSize);
                 walls.add(wall);
             } else if (tileMapChar === "p") {
-                const ghost = new Ghost(pinkGhostImage, x, y, tileSize, tileSize);
+                const ghost = new Block(pinkGhostImage, x, y, tileSize, tileSize);
                 ghosts.add(ghost);
             } else if (tileMapChar === "b") {
-                const ghost = new Ghost(blueGhostImage, x, y, tileSize, tileSize);
+                const ghost = new Block(blueGhostImage, x, y, tileSize, tileSize);
                 ghosts.add(ghost);
             } else if (tileMapChar === "r") {
-                const ghost = new Ghost(redGhostImage, x, y, tileSize, tileSize);
+                const ghost = new Block(redGhostImage, x, y, tileSize, tileSize);
                 ghosts.add(ghost);
             } else if (tileMapChar === "o") {
-                const ghost = new Ghost(orangeGhostImage, x, y, tileSize, tileSize);
+                const ghost = new Block(orangeGhostImage, x, y, tileSize, tileSize);
                 ghosts.add(ghost);
             } else if (tileMapChar === "P") {
                 pacman = new Block(pacmanRightImage, x, y, tileSize, tileSize);
@@ -165,3 +164,4 @@ class Block {
 
     
 }
+
