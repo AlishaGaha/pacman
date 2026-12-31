@@ -25,6 +25,10 @@ window.onload = function () {
     loadImages();
     loadMap();
 
+    for (let ghost of ghosts.values()) {
+        ghost.updateDirection(direction[Math.floor(Math.random() * 4)]);
+    }
+
     update();
     document.addEventListener("keyup", movePacman);
 
@@ -61,6 +65,8 @@ const walls = new Set();
 const foods = new Set();
 const ghosts = new Set();
 let pacman;
+
+const direction = ['U', 'D', 'L', 'R'];
 
 function loadImages() {
     wallImage = new Image();
@@ -161,6 +167,25 @@ function move() {
             pacman.x -= pacman.velocityX;
             pacman.y -= pacman.velocityY;
             break;
+        }
+    }
+
+    for (let ghost of ghosts.values()) {
+        
+        if (ghost.y == tileSize*9 && ghost.direction != "U" && ghost.direction != "D") {
+            ghost.updateDirection('U');
+        }
+
+        ghost.x += ghost.velocityX;
+        ghost.y += ghost.velocityY;
+        
+        for (let wall of walls.values()) {
+            if (collision(ghost, wall) || ghost.x <= 0 || ghost.x + ghost.width >= boardWidth) {
+                ghost.x -= ghost.velocityX;
+                ghost.y -= ghost.velocityY;
+                ghost.updateDirection(direction[Math.floor(Math.random() * 4)]);
+                break;
+            }
         }
     }
 
